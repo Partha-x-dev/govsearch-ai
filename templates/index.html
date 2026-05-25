@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Government Job Search Engine</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+
+            font-family:'Poppins', sans-serif;
+
+            background:
+            radial-gradient(circle at top left, #1e3a8a, transparent 30%),
+            radial-gradient(circle at bottom right, #7c3aed, transparent 30%),
+            #050816;
+
+            min-height:100vh;
+
+            color:white;
+
+            overflow-x:hidden;
+        }
+
+        .container{
+
+            width:90%;
+            max-width:1200px;
+
+            margin:auto;
+
+            padding:40px 0;
+        }
+
+        .navbar{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            margin-bottom:60px;
+
+            position:sticky;
+
+            top:0;
+
+            z-index:1000;
+
+            backdrop-filter:blur(14px);
+
+            padding:15px 0;
+        }
+
+        .nav-links{
+
+            display:flex;
+
+            gap:20px;
+        }
+
+        .nav-links a{
+
+            color:white;
+
+            text-decoration:none;
+
+            font-size:14px;
+        }
+
+        .logo{
+
+            font-size:28px;
+
+            font-weight:700;
+
+            background:linear-gradient(to right,#60a5fa,#c084fc);
+
+            -webkit-background-clip:text;
+
+            -webkit-text-fill-color:transparent;
+        }
+
+        .hero{
+
+            text-align:center;
+
+            margin-bottom:50px;
+        }
+
+        .hero h1{
+
+            font-size:58px;
+
+            margin-bottom:20px;
+
+            line-height:1.2;
+
+            background:linear-gradient(to right,#ffffff,#60a5fa,#c084fc);
+
+            -webkit-background-clip:text;
+
+            -webkit-text-fill-color:transparent;
+        }
+
+        .hero p{
+
+            color:#cbd5e1;
+
+            font-size:18px;
+
+            margin-bottom:35px;
+        }
+
+        .search-box{
+
+            display:flex;
+
+            justify-content:center;
+
+            gap:15px;
+
+            flex-wrap:wrap;
+        }
+
+        .search-box input{
+
+            width:450px;
+
+            max-width:100%;
+
+            padding:18px 22px;
+
+            border:none;
+
+            border-radius:18px;
+
+            background:rgba(255,255,255,0.08);
+
+            backdrop-filter:blur(12px);
+
+            color:white;
+
+            font-size:16px;
+
+            outline:none;
+
+            border:1px solid rgba(255,255,255,0.12);
+        }
+
+        .search-box button{
+
+            padding:18px 35px;
+
+            border:none;
+
+            border-radius:18px;
+
+            background:linear-gradient(to right,#3b82f6,#8b5cf6);
+
+            color:white;
+
+            font-size:16px;
+
+            font-weight:600;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .search-box button:hover{
+
+            transform:translateY(-4px);
+
+            box-shadow:0 12px 35px rgba(59,130,246,0.45);
+        }
+
+        .result-count{
+
+            margin-top:30px;
+
+            margin-bottom:20px;
+
+            color:#94a3b8;
+
+            font-size:15px;
+        }
+
+        .results{
+
+            margin-top:20px;
+
+            display:grid;
+
+            grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+            gap:30px;
+        }
+
+        .card{
+
+            background:rgba(255,255,255,0.08);
+
+            border:1px solid rgba(255,255,255,0.12);
+
+            backdrop-filter:blur(18px);
+
+            border-radius:24px;
+
+            padding:28px;
+
+            transition:0.4s;
+
+            animation:fadeUp 0.7s ease;
+        }
+
+        .card:hover{
+
+            transform:translateY(-10px);
+
+            box-shadow:0 20px 45px rgba(0,0,0,0.35);
+        }
+
+        .job-title{
+
+            font-size:22px;
+
+            font-weight:600;
+
+            margin-bottom:20px;
+        }
+
+        .info{
+
+            margin-bottom:12px;
+
+            color:#cbd5e1;
+        }
+
+        .badge{
+
+            display:inline-block;
+
+            padding:8px 14px;
+
+            border-radius:30px;
+
+            font-size:13px;
+
+            margin-top:10px;
+
+            margin-bottom:18px;
+        }
+
+        .engineering{
+            background:linear-gradient(to right,#2563eb,#3b82f6);
+        }
+
+        .software{
+            background:linear-gradient(to right,#7c3aed,#a855f7);
+        }
+
+        .banking{
+            background:linear-gradient(to right,#059669,#10b981);
+        }
+
+        .general{
+            background:linear-gradient(to right,#475569,#64748b);
+        }
+
+        .apply-btn{
+
+            display:inline-block;
+
+            margin-top:10px;
+
+            text-decoration:none;
+
+            padding:12px 22px;
+
+            border-radius:14px;
+
+            background:linear-gradient(to right,#06b6d4,#3b82f6);
+
+            color:white;
+
+            font-weight:600;
+
+            transition:0.3s;
+        }
+
+        .apply-btn:hover{
+
+            transform:scale(1.05);
+        }
+
+        .no-results{
+
+            margin-top:40px;
+
+            text-align:center;
+
+            padding:25px;
+
+            border-radius:18px;
+
+            background:rgba(255,255,255,0.08);
+
+            color:#cbd5e1;
+
+            font-size:18px;
+        }
+
+        .footer{
+
+            text-align:center;
+
+            margin-top:80px;
+
+            color:#64748b;
+
+            font-size:14px;
+        }
+
+        @keyframes fadeUp{
+
+            from{
+                opacity:0;
+                transform:translateY(30px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        @media(max-width:768px){
+
+            .hero h1{
+                font-size:38px;
+            }
+
+            .search-box{
+                flex-direction:column;
+            }
+
+            .search-box input,
+            .search-box button{
+                width:100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="navbar">
+
+            <div class="logo">
+                GovSearch AI
+            </div>
+
+            <div class="nav-links">
+
+                <a href="/">Home</a>
+
+                <a href="/dashboard">Dashboard</a>
+
+                <a href="/login">Login</a>
+
+                <a href="/register">Register</a>
+
+                <a href="/logout">Logout</a>
+
+            </div>
+
+        </div>
+
+        <div class="hero">
+
+            <h1>
+                Discover Active Government Jobs
+            </h1>
+
+            <p>
+                Search engineering, software, banking and more government opportunities.
+            </p>
+
+            <form method="POST">
+
+                <div class="search-box">
+
+                    <input
+                        list="jobSuggestions"
+                        type="text"
+                        name="search"
+                        placeholder="Search engineering, software, banking..."
+                        required
+                    >
+
+                    <datalist id="jobSuggestions">
+
+                        <option value="engineering">
+                        <option value="software">
+                        <option value="electrical engineer">
+                        <option value="civil engineer">
+                        <option value="banking">
+                        <option value="railway">
+
+                    </datalist>
+
+                    <button type="submit" id="searchBtn">
+
+                        Search Jobs
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="result-count">
+
+            {{ results|length }} jobs found
+
+        </div>
+
+        {% if results|length == 0 %}
+
+        <div class="no-results">
+
+            No matching government jobs found.
+
+        </div>
+
+        {% endif %}
+
+        <div class="results">
+
+            {% for job in results %}
+
+            <div class="card">
+
+                <div class="job-title">
+
+                    {{ job["title"] }}
+
+                </div>
+
+                <div class="info">
+
+                    <strong>Department:</strong>
+
+                    {{ job["department"] }}
+
+                </div>
+
+                <div class="info">
+
+                    <strong>Last Date:</strong>
+
+                    {{ job["last_date"] }}
+
+                </div>
+
+                <div class="badge {{ job['category']|replace(' ', '-') }}">
+
+                    {{ job["category"] }}
+
+                </div>
+
+                <a
+                    href="{{ job['apply_link'] }}"
+                    target="_blank"
+                    class="apply-btn"
+                >
+
+                    Apply Now
+
+                </a>
+
+                <br><br>
+
+                <a
+                    href="/save-job/{{ job['id'] }}"
+                    class="apply-btn"
+                >
+
+                    Save Job
+
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="footer">
+
+            Powered by Flask • SQLite • AI Search Engineering
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const form = document.querySelector("form");
+
+        form.addEventListener("submit", () => {
+
+            const btn = document.getElementById("searchBtn");
+
+            btn.innerHTML = "Searching...";
+        });
+
+    </script>
+
+</body>
+
+</html>
